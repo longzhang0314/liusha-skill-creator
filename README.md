@@ -1,6 +1,6 @@
 # liusha-skill-creator
 
-`liusha-skill-creator` 是一个中文优先的编程类 Skill 创建向导。它适合用来把“我想沉淀一个排障/测试/前端/后端/DevOps/代码审查流程”这类想法，通过选择题式交互整理成可安装的 Skill。
+`liusha-skill-creator` 是一个中文优先的编程类 Skill 创建向导。它适合用来把“我想沉淀一个排障/测试/前端/后端/DevOps/代码审查流程”这类想法，通过可操作选项整理成可安装的 Skill。
 
 这个仓库同时提供两个版本：
 
@@ -12,7 +12,7 @@
 - 创建新的编程类 Skill
 - 优化已有 Skill 的触发词、流程和验证方式
 - 把线上排障、代码规范、测试流程、架构设计方法论沉淀成可复用 Skill
-- 给中文用户提供选择题式 Skill 创建体验，同时保留 `Spring Boot`、`React`、`Redis`、`CI/CD`、`API`、`TDD` 等常用英文技术词
+- 给中文用户提供可直接选取的 Skill 创建体验，同时保留 `Spring Boot`、`React`、`Redis`、`CI/CD`、`API`、`TDD` 等常用英文技术词
 
 ## 仓库结构
 
@@ -73,12 +73,12 @@ cp -R claude-code/liusha-skill-creator ~/.claude/skills/
 也可以直接点名：
 
 ```text
-请使用 liusha-skill-creator，用中文选择题的方式帮我设计一个代码 review skill。
+请使用 liusha-skill-creator，用中文可操作选项的方式帮我设计一个代码 review skill。
 ```
 
 ## 使用方式
 
-这个 Skill 会优先通过中文选择题推进，每轮只问 1-3 个关键问题。每个重要问题都会保留“其他/手动填写”入口。
+这个 Skill 会优先通过中文可操作选项推进，每轮只问 1-3 个关键问题。普通选项直接点选或选取即可；每个重要问题都会保留“其他/自定义输入”入口。
 
 典型流程：
 
@@ -101,7 +101,7 @@ cp -R claude-code/liusha-skill-creator ~/.claude/skills/
 ```
 
 ```text
-使用 $liusha-skill-creator，我想创建一个代码 review skill，但还没想清楚，请用选择题引导我
+使用 $liusha-skill-creator，我想创建一个代码 review skill，但还没想清楚，请用可操作选项引导我
 ```
 
 ```text
@@ -114,8 +114,8 @@ cp -R claude-code/liusha-skill-creator ~/.claude/skills/
 
 - Codex 版本包含 `agents/openai.yaml`，用于 Codex UI 元数据。
 - Claude Code 版本只保留标准 Skill 结构，默认安装到 `~/.claude/skills`。
-- Codex 版本会提到可点击选择题 UI 和 `request_user_input` 的降级策略。
-- Claude Code 版本会强调“优先以编号选择题交互”，如果运行环境提供选择控件则使用对应控件。
+- Codex 版本会要求优先使用可点击选项 UI，并说明 `request_user_input` 不可用时的编号降级策略。
+- Claude Code 版本会强调优先使用宿主环境提供的选择控件；没有控件时才退化为编号选项，用户只需输入序号或短选项名。
 
 ## 维护建议
 
